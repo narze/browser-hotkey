@@ -1,0 +1,23 @@
+[package]
+name = "browser-hotkey"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "One macOS shortcut to open or change your default browser"
+license = "MIT"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6.2"
+global-hotkey = "0.10.0"
+dispatch2 = "0.3.1"
+objc2 = "0.6.4"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "std", "block2", "NSApplication", "NSImage", "NSMenu", "NSMenuItem",
+    "NSResponder", "NSRunningApplication", "NSStatusBar",
+    "NSStatusBarButton", "NSStatusItem", "NSView", "NSWorkspace",
+    "NSButton", "NSControl", "objc2-core-foundation",
+] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+    "std", "block2", "NSArray", "NSBundle", "NSDictionary", "NSEnumerator", "NSError",
+    "NSNotification", "NSObject", "NSOperation", "NSString", "NSURL", "NSValue",
+] }
